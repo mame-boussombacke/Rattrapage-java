@@ -1,0 +1,22 @@
+1- Pourquoi pas de logique métier dans Main ? 
+    Pour garantir la séparation des responsabilités.
+    Si l'on décide demain de passer d'une console 
+    à une application Web ou Mobile, on peut réutiliser 
+    EmployeService tel quel. Par exemple, la validation
+    du salaire (doit être > 0) appartient au métier ; 
+    si elle était dans Main, on devrait la réécrire
+    pour chaque nouvelle interface utilisateur.
+2- Différence Service vs Repository ?
+    Le Repository s'occupe uniquement du stockage et 
+    de l'accès technique aux données (ajouter en liste,
+    chercher en SQL). Le Service contient les règles
+    de gestion (calculs, vérifications).
+    On ajoute une vérification dans le Service 
+    lorsqu'elle concerne une règle d'entreprise (ex: "Le salaire ne doit pas être négatif").
+3- Problème de matricule en double :
+    Cela créerait une incohérence dans
+    les données (impossibilité d'identifier un employé unique).
+    La couche Service évite cela grâce à la méthode 
+    rechercherParMatricule du repository : avant d'inscrire
+    l'employé, elle vérifie si le matricule existe déjà et bloque
+        l'enregistrement le cas échéant.
